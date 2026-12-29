@@ -1,0 +1,9 @@
+# CLion settings
+.idea/
+
+# CMake build directories
+cmake-build-*/
+build/
+
+# macOS system files
+.DS_Store
