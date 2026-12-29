@@ -1,0 +1,18 @@
+//
+// Created by Bilal Abdulwahab on 2026-12-29.
+//
+
+#ifndef POINTCLOUD_H
+#define POINTCLOUD_H
+#include "Point.hpp"
+#include <vector>
+
+class PointCloud {
+public:
+    void addPoint(const Point& point);
+    std::size_t size() const;
+    void clear();
+private:
+    std::vector<Point> points;
+};
+#endif //POINTCLOUD_H

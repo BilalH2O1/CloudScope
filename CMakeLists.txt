@@ -3,7 +3,10 @@ project(CloudScope)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(CloudScope src/main.cpp)
+add_executable(CloudScope src/main.cpp
+        include/Point.hpp
+        include/PointCloud.h
+        src/PointCloud.cpp)
 
 target_include_directories(CloudScope PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/include
