@@ -12,6 +12,7 @@ public:
     void addPoint(const Point& point);
     std::size_t size() const;
     void clear();
+    void loadFromFile(const std::string& filename);
 private:
     std::vector<Point> points;
 };
