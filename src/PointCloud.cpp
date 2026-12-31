@@ -5,6 +5,7 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+
 void PointCloud::addPoint(const Point &point) {
     points.push_back(point);
 }
@@ -44,5 +45,26 @@ void PointCloud::loadFromFile(const std::string &filename) {
         throw std::runtime_error("File is empty : " + filename);
     }
     points.swap(tempCloud.points);
+}
+
+BoundingBox PointCloud::getBoundingBox() const {
+    if (size() == 0) {
+        throw std::runtime_error("Cannot compute bounding box of an empty point cloud");
+    }
+    BoundingBox bounding_box{points.front(), points.front()};
+
+    for (size_t i = 1; i < points.size(); i++) {
+        float minX = std::min(bounding_box.min.x, points[i].x);
+        float minY = std::min(bounding_box.min.y, points[i].y);
+        float minZ = std::min(bounding_box.min.z, points[i].z);
+
+        float maxX = std::max(bounding_box.max.x, points[i].x);
+        float maxY = std::max(bounding_box.max.y, points[i].y);
+        float maxZ = std::max(bounding_box.max.z, points[i].z);
+
+        bounding_box.min = {minX, minY, minZ};
+        bounding_box.max = {maxX, maxY, maxZ};
+    }
+    return bounding_box;
 }
 

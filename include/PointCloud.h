@@ -5,6 +5,7 @@
 #ifndef POINTCLOUD_H
 #define POINTCLOUD_H
 #include "Point.hpp"
+#include "BoundingBox.h"
 #include <vector>
 
 class PointCloud {
@@ -13,6 +14,7 @@ public:
     std::size_t size() const;
     void clear();
     void loadFromFile(const std::string& filename);
+    BoundingBox getBoundingBox() const;
 private:
     std::vector<Point> points;
 };
