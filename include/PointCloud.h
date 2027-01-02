@@ -15,6 +15,7 @@ public:
     void clear();
     void loadFromFile(const std::string& filename);
     BoundingBox getBoundingBox() const;
+    const std::vector<Point>& getPoints() const;
 private:
     std::vector<Point> points;
 };

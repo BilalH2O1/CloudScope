@@ -68,3 +68,8 @@ BoundingBox PointCloud::getBoundingBox() const {
     return bounding_box;
 }
 
+const std::vector<Point>& PointCloud::getPoints() const {
+    return points;
+}
+
+

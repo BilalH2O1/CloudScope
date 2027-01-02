@@ -12,3 +12,9 @@ add_executable(CloudScope src/main.cpp
 target_include_directories(CloudScope PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+
+find_package(glfw3 REQUIRED)
+target_link_libraries(CloudScope PRIVATE glfw)
+
+find_package(OpenGL REQUIRED)
+target_link_libraries(CloudScope PRIVATE OpenGL::GL)
